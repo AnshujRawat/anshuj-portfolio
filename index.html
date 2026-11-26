@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070910" />
+  <meta name="description" content="Anshuj Rawat — AI/ML and full-stack developer. MCA student building intelligent, data-driven web applications." />
+  <meta property="og:title" content="Anshuj Rawat — AI/ML & Full-Stack Developer" />
+  <meta property="og:description" content="Portfolio of Anshuj Rawat: machine learning, geospatial analytics and modern web apps." />
+  <title>Anshuj Rawat — AI/ML & Full-Stack Developer</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%2367e8f9' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== ICON SPRITE ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.6A5.2 5.2 0 0 0 19.2 4a4.9 4.9 0 0 0-.1-3.6S17.8.1 15 2a12.4 12.4 0 0 0-6 0C6.2.1 4.9.4 4.9.4A4.9 4.9 0 0 0 4.8 4a5.2 5.2 0 0 0-1.4 3.6c0 5 3 6.3 6.1 6.6a3.4 3.4 0 0 0-.9 2.6V21"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7m0-10.5v.5M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m5 0h5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.1 6.3L20 10l-5.9 1.7L12 18l-2.1-6.3L4 10l5.9-1.7L12 2Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 3 7a3 3 0 0 0 .5 4.7A3 3 0 0 0 4 17a3 3 0 0 0 4 2.7A3 3 0 0 0 12 18V5Zm0 0a3 3 0 0 1 5.6-1.5A3 3 0 0 1 21 7a3 3 0 0 1-.5 4.7A3 3 0 0 1 20 17a3 3 0 0 1-4 2.7A3 3 0 0 1 12 18"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V5m5 11V9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <!-- ===== HEADER ===== -->
+  <header id="siteHeader">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Anshuj Rawat, home">
+        <span class="logo-mark">AR</span>
+        <span class="logo-text">Anshuj<span class="dim">.dev</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="accent-picker" role="group" aria-label="Choose accent colour">
+          <button type="button" class="swatch" data-accent="cyan" aria-label="Cyan accent" title="Cyan"></button>
+          <button type="button" class="swatch" data-accent="violet" aria-label="Violet accent" title="Violet"></button>
+          <button type="button" class="swatch" data-accent="emerald" aria-label="Emerald accent" title="Emerald"></button>
+          <button type="button" class="swatch" data-accent="amber" aria-label="Amber accent" title="Amber"></button>
+        </div>
+        <a class="btn btn-primary nav-cta magnetic" href="#contact">Let's talk <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="pulse"></span> Open to internships &amp; new opportunities
+          </div>
+
+          <h1 class="reveal">
+            <span class="hi">Hi, I'm</span>
+            <span class="name gradient">Anshuj Rawat</span><span class="wave">👋</span>
+          </h1>
+
+          <p class="typed-line reveal" aria-label="Roles">
+            <span class="prompt">&gt;</span> <span id="typed">AI / ML Engineer</span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-bio reveal">
+            MCA student at Christ (Deemed to be University) turning data into decisions and ideas into
+            shipped software. I build <strong>machine-learning pipelines</strong>, <strong>geospatial dashboards</strong>,
+            and responsive web apps — end to end.
+          </p>
+
+          <div class="hero-btns reveal">
+            <a href="#work" class="btn btn-primary magnetic">Explore my work <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="assets/Anshuj_Rawat_Resume.pdf" download class="btn btn-ghost magnetic">
+              <svg class="icon"><use href="#i-download"/></svg> Download resume
+            </a>
+          </div>
+
+          <div class="meta-row reveal">
+            <span><svg class="icon"><use href="#i-pin"/></svg> New Delhi, India</span>
+            <span class="sep"></span>
+            <span><svg class="icon"><use href="#i-clock"/></svg> <span id="clock">--:--</span> IST</span>
+            <span class="sep"></span>
+            <span class="status-online">Available to collaborate</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+          <div class="core-card">
+            <div class="core-top">
+              <span class="core-dot"></span><span>anshuj.py</span><span class="core-lines">● ● ●</span>
+            </div>
+            <pre class="code"><span class="c-key">class</span> <span class="c-fn">Anshuj</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self):
+        self.focus = <span class="c-str">"AI + Web"</span>
+        self.base  = <span class="c-str">"New Delhi"</span>
+        self.status = <span class="c-str">"building"</span>
+
+    <span class="c-key">def</span> <span class="c-fn">ship</span>(self, idea):
+        <span class="c-key">return</span> idea.<span class="c-fn">deploy</span>()  <span class="c-com"># ✓ live</span></pre>
+            <div class="core-foot"><span class="pulse"></span> compiling ideas into reality</div>
+          </div>
+
+          <div class="float-chip chip-a"><span class="chip-icon">🧠</span><span><b>98.5%</b><small>Model accuracy</small></span></div>
+          <div class="float-chip chip-b"><span class="chip-icon">🛰️</span><span><b>500+</b><small>Satellite tiles</small></span></div>
+          <div class="float-chip chip-c"><span class="chip-icon">🚀</span><span><b>8+</b><small>Features shipped</small></span></div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span>scroll to explore</span><i></i></div>
+    </section>
+
+    <!-- ===== TICKER ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Python <em>◆</em> PyTorch <em>◆</em> React <em>◆</em> TypeScript <em>◆</em> SQL <em>◆</em> Google Earth Engine <em>◆</em> Scikit-learn <em>◆</em> Next.js <em>◆</em> Streamlit <em>◆</em> Generative AI <em>◆</em></span>
+        <span>Python <em>◆</em> PyTorch <em>◆</em> React <em>◆</em> TypeScript <em>◆</em> SQL <em>◆</em> Google Earth Engine <em>◆</em> Scikit-learn <em>◆</em> Next.js <em>◆</em> Streamlit <em>◆</em> Generative AI <em>◆</em></span>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-tag">01 / About me</span>
+          <h2>Curious by default.<br/><span class="muted">Builder by habit.</span></h2>
+          <p class="sec-sub">A little about the person behind the code.</p>
+        </header>
+
+        <div class="about-grid">
+          <article class="card about-main reveal">
+            <div class="card-icon"><svg class="icon"><use href="#i-spark"/></svg></div>
+            <h3>Turning complex problems into simple, useful products</h3>
+            <p>
+              I'm an MCA student specialising in data analytics and machine learning, with a BCA foundation and
+              real-world web development experience. I enjoy the whole loop: framing a problem, cleaning the data,
+              training a model, and building an interface people can actually use.
+            </p>
+            <p>
+              My work spans satellite imagery and deforestation detection, interactive tree-coverage mapping for
+              India, and deployed prediction apps. I'm also exploring the practical side of Generative AI —
+              LLM APIs, prompt engineering, RAG fundamentals and tool use.
+            </p>
+            <div class="about-tags">
+              <span class="tag">Problem solving</span><span class="tag">Data storytelling</span>
+              <span class="tag">End-to-end ownership</span><span class="tag">Fast learning</span>
+            </div>
+          </article>
+
+          <div class="about-side">
+            <article class="card mini-card reveal">
+              <span class="mini-label">Currently</span>
+              <strong>MCA · Christ University</strong>
+              <p>Data Analytics &amp; Machine Learning<br/>Delhi NCR · 2025–2027</p>
+              <div class="mini-progress"><i style="width:62%"></i></div>
+              <span class="mini-foot">Phase 1 of 2 · on track</span>
+            </article>
+            <article class="card mini-card reveal">
+              <span class="mini-label">Previously</span>
+              <strong>BCA · St. Xavier's College</strong>
+              <p>Jaipur · 71.87%<br/>2021–2024</p>
+              <div class="marks"><span>🎓</span><span>📊</span><span>🏫</span></div>
+            </article>
+            <article class="card mini-card stat-mini reveal">
+              <span class="mini-label">By the numbers</span>
+              <div class="stat-pair"><div><b class="count" data-count="98.5" data-decimals="1">0</b><small>% accuracy</small></div><div><b class="count" data-count="177">0</b><small>deforest. patches</small></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-tag">02 / Toolkit</span>
+          <h2>Skills &amp; <span class="gradient">toolkit</span></h2>
+          <p class="sec-sub">Pick a category. Hover a card. See what I work with.</p>
+        </header>
+
+        <div class="filter-row reveal" role="group" aria-label="Filter skills">
+          <button type="button" class="chip active" data-skill-filter="all">All</button>
+          <button type="button" class="chip" data-skill-filter="language">Languages</button>
+          <button type="button" class="chip" data-skill-filter="ai">AI &amp; ML</button>
+          <button type="button" class="chip" data-skill-filter="web">Web</button>
+          <button type="button" class="chip" data-skill-filter="data">Data &amp; Cloud</button>
+        </div>
+
+        <div class="skill-grid" id="skillGrid">
+          <article class="card skill-card reveal" data-category="language">
+            <div class="skill-icon">{' }</div>
+            <h3>Languages</h3>
+            <p>Java, Python, C, C++, JavaScript, TypeScript, SQL</p>
+            <div class="skill-bar"><i data-width="90"></i></div>
+            <div class="skill-level"><span>Core: Python, Java, SQL</span><b>90%</b></div>
+          </article>
+          <article class="card skill-card reveal" data-category="ai">
+            <div class="skill-icon"><svg class="icon"><use href="#i-brain"/></svg></div>
+            <h3>AI &amp; Machine Learning</h3>
+            <p>PyTorch, Scikit-learn, CNNs, ResNet50, regression, classification, ensembles, feature engineering</p>
+            <div class="skill-bar"><i data-width="88"></i></div>
+            <div class="skill-level"><span>Models &amp; evaluation</span><b>88%</b></div>
+          </article>
+          <article class="card skill-card reveal" data-category="web">
+            <div class="skill-icon"><svg class="icon"><use href="#i-code"/></svg></div>
+            <h3>Frontend</h3>
+            <p>React.js, Next.js, TypeScript, Tailwind CSS, HTML5, CSS3, responsive design, WordPress/Elementor</p>
+            <div class="skill-bar"><i data-width="82"></i></div>
+            <div class="skill-level"><span>Interfaces &amp; dashboards</span><b>82%</b></div>
+          </article>
+          <article class="card skill-card reveal" data-category="web">
+            <div class="skill-icon">⌘</div>
+            <h3>Backend &amp; APIs</h3>
+            <p>Node.js, REST APIs, deployment workflows, Git &amp; GitHub</p>
+            <div class="skill-bar"><i data-width="72"></i></div>
+            <div class="skill-level"><span>Services &amp; integration</span><b>72%</b></div>
+          </article>
+          <article class="card skill-card reveal" data-category="data">
+            <div class="skill-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
+            <h3>Data &amp; Geospatial</h3>
+            <p>Pandas, NumPy, Jupyter, GIS, Google Earth Engine, GeoJSON, Leaflet, data cleaning &amp; visualisation</p>
+            <div class="skill-bar"><i data-width="85"></i></div>
+            <div class="skill-level"><span>Pipelines &amp; maps</span><b>85%</b></div>
+          </article>
+          <article class="card skill-card reveal" data-category="ai">
+            <div class="skill-icon">✦</div>
+            <h3>Generative AI</h3>
+            <p>GPT, Claude, Gemini, Llama, DeepSeek, Mistral · prompt engineering, context windows, function calling, RAG basics</p>
+            <div class="skill-bar"><i data-width="70"></i></div>
+            <div class="skill-level"><span>Familiar · actively learning</span><b>70%</b></div>
+          </article>
+        </div>
+
+        <div class="cert-row reveal">
+          <span class="cert-label">Certifications</span>
+          <span class="cert">AI · Intel Unnati <em>2025–26</em></span>
+          <span class="cert">Cloud Foundations · AWS Academy <em>2026</em></span>
+          <span class="cert">Web Development · Acmegrade <em>2024</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WORK ===== -->
+    <section id="work" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-tag">03 / Selected work</span>
+          <h2>Projects that <span class="gradient">ship</span></h2>
+          <p class="sec-sub">Real problems, measurable results. Click a card for the full story.</p>
+        </header>
+
+        <div class="work-controls reveal">
+          <div class="filter-row" role="group" aria-label="Filter projects">
+            <button type="button" class="chip active" data-project-filter="all">All <span>3</span></button>
+            <button type="button" class="chip" data-project-filter="ai">AI / ML <span>2</span></button>
+            <button type="button" class="chip" data-project-filter="web">Web <span>1</span></button>
+          </div>
+          <label class="search-box">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="projectSearch" type="search" placeholder="Search projects..." aria-label="Search projects" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <!-- Project 1 -->
+          <article class="project-card reveal tilt" data-category="ai" data-id="satellite" tabindex="0" role="button" aria-label="Open case study: Satellite Image Classifier and Deforestation Detection">
+            <div class="project-art art-satellite">
+              <div class="sat-grid"></div><div class="scan-line"></div>
+              <div class="art-badge">98.5% accuracy</div>
+              <div class="art-caption"><span>ResNet50 · EuroSAT</span><span>10 classes</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-no">01</span><span class="project-year">2026</span></div>
+              <h3>Satellite Image Classifier &amp; Deforestation Detection</h3>
+              <p>Deep-learning pipeline that classifies land cover and compares 2018 vs 2023 imagery to flag forest loss.</p>
+              <div class="metrics"><span><b>98.5%</b> accuracy</span><span><b>500+</b> tiles</span><span><b>177</b> patches</span></div>
+              <div class="tags"><span>PyTorch</span><span>ResNet50</span><span>Earth Engine</span><span>GIS</span></div>
+              <div class="project-foot"><span class="view-case">View case study <svg class="icon"><use href="#i-arrow"/></svg></span><span class="project-kind">Machine Learning</span></div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal tilt" data-category="web" data-id="tree" tabindex="0" role="button" aria-label="Open case study: Smart Tree Plantation Prediction System">
+            <div class="project-art art-tree">
+              <div class="map-dots"></div>
+              <div class="map-grid"></div>
+              <div class="art-badge">3 trees / person</div>
+              <div class="art-caption"><span>India · state-wise</span><span>Leaflet + GeoJSON</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-no">02</span><span class="project-year">2026</span></div>
+              <h3>Smart Tree Plantation Prediction System</h3>
+              <p>An interactive India dashboard that maps tree density, forest cover and plantation priority by state.</p>
+              <div class="metrics"><span><b>28</b> states</span><span><b>3</b> trees/person</span><span><b>live</b> insights</span></div>
+              <div class="tags"><span>React</span><span>TypeScript</span><span>Leaflet</span><span>GeoJSON</span></div>
+              <div class="project-foot"><span class="view-case">View case study <svg class="icon"><use href="#i-arrow"/></svg></span><span class="project-kind">Web · Data Viz</span></div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal tilt" data-category="ai" data-id="salary" tabindex="0" role="button" aria-label="Open case study: Salary Prediction Web App">
+            <div class="project-art art-salary">
+              <div class="chart-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:76%"></i><i style="height:68%"></i><i style="height:90%"></i></div>
+              <div class="art-badge">85% accuracy</div>
+              <div class="art-caption"><span>Streamlit Cloud</span><span>real-time inference</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-no">03</span><span class="project-year">2025</span></div>
+              <h3>Salary Prediction Web App</h3>
+              <p>A regression model deployed as an interactive web app for instant, real-time salary predictions.</p>
+              <div class="metrics"><span><b>85%</b> accuracy</span><span><b>5,000+</b> records</span><span><b>12+</b> features</span></div>
+              <div class="tags"><span>Python</span><span>Scikit-learn</span><span>Streamlit</span></div>
+              <div class="project-foot"><span class="view-case">View case study <svg class="icon"><use href="#i-arrow"/></svg></span><span class="project-kind">ML Deployment</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="projectEmpty" hidden>No projects match that search. Try another keyword.</p>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE / JOURNEY ===== -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-tag">04 / Journey</span>
+          <h2>Experience &amp; <span class="gradient">education</span></h2>
+          <p class="sec-sub">From classroom foundations to production websites.</p>
+        </header>
+
+        <div class="journey-grid">
+          <div class="timeline reveal">
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card timeline-card">
+                <div class="timeline-head"><span class="timeline-date">May – Jun 2026</span><span class="pill">Internship</span></div>
+                <h3>Website Developer Intern</h3>
+                <p class="org">Maneesh Media LLP · Jaipur</p>
+                <ul>
+                  <li>Built and shipped <b>8+ pages/features</b> for a live client site with WordPress &amp; Elementor.</li>
+                  <li>Fixed <b>15+ bugs</b> before launch and cut page load time by <b>30%</b>.</li>
+                  <li>Recognised by senior developers for reliability and consistent output.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card timeline-card">
+                <div class="timeline-head"><span class="timeline-date">2025 – 2027</span><span class="pill pill-soft">Ongoing</span></div>
+                <h3>Master of Computer Applications</h3>
+                <p class="org">Christ (Deemed to be University) · Delhi NCR</p>
+                <p class="timeline-note">Specialising in Data Analytics &amp; Machine Learning.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card timeline-card">
+                <div class="timeline-head"><span class="timeline-date">2021 – 2024</span><span class="pill pill-soft">71.87%</span></div>
+                <h3>Bachelor of Computer Applications</h3>
+                <p class="org">St. Xavier's College · Jaipur</p>
+                <p class="timeline-note">Built the programming foundation in Java, Python, C++ and SQL.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card timeline-card">
+                <div class="timeline-head"><span class="timeline-date">2019 / 2021</span><span class="pill pill-soft">School</span></div>
+                <h3>CBSE Class X &amp; XII</h3>
+                <p class="org">St. Anselm's Sr. Sec. School · Ajmer</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="journey-side">
+            <div class="card side-card reveal">
+              <h3><svg class="icon"><use href="#i-spark"/></svg> Continuous learning</h3>
+              <div class="cert-list">
+                <div class="cert-item"><span class="cert-check"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Artificial Intelligence</b><small>Intel Unnati · 2025–2026</small></div></div>
+                <div class="cert-item"><span class="cert-check"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Cloud Foundations</b><small>AWS Academy · Aug 2026</small></div></div>
+                <div class="cert-item"><span class="cert-check"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Web Development Training</b><small>Acmegrade · Jul 2024</small></div></div>
+              </div>
+            </div>
+            <div class="card side-card quote-card reveal">
+              <span class="quote-mark">“</span>
+              <p>Build it, break it, fix it, ship it — repeat.</p>
+              <span class="quote-by">My working motto</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TERMINAL ===== -->
+    <section id="terminal-section" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-tag">05 / Say hello, differently</span>
+          <h2>Poke around the <span class="gradient">terminal</span></h2>
+          <p class="sec-sub">Type <code>help</code> to see what this little CLI can do. Press <kbd>/</kbd> to focus it from anywhere.</p>
+        </header>
+
+        <div class="terminal reveal" id="terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dots"><i></i><i></i><i></i></div>
+            <span class="terminal-title">anshuj@portfolio — zsh</span>
+            <span class="terminal-hint">interactive</span>
+          </div>
+          <div class="terminal-body" id="terminalBody" role="log" aria-live="polite">
+            <div class="term-line"><span class="term-system">Last login: today on ttys001</span></div>
+            <div class="term-line"><span class="term-system">Welcome! Type <b>help</b> to list available commands.</span></div>
+          </div>
+          <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+            <label for="terminalInput" class="term-prompt">anshuj@portfolio <span>~</span> %</label>
+            <input id="terminalInput" type="text" spellcheck="false" aria-label="Terminal command" placeholder="try: help" />
+          </form>
+          <div class="terminal-shortcuts">
+            <button type="button" class="term-btn" data-cmd="help">help</button>
+            <button type="button" class="term-btn" data-cmd="about">about</button>
+            <button type="button" class="term-btn" data-cmd="skills">skills</button>
+            <button type="button" class="term-btn" data-cmd="projects">projects</button>
+            <button type="button" class="term-btn" data-cmd="contact">contact</button>
+            <button type="button" class="term-btn" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section contact-section">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-copy">
+            <span class="sec-tag">06 / Get in touch</span>
+            <h2>Let's build something<br/><span class="gradient">worth shipping.</span></h2>
+            <p>I'm looking for internships, collaborations and interesting problems to solve. If you have one, my inbox is open.</p>
+            <a href="mailto:anshujrawat@gmail.com" class="btn btn-primary magnetic">Say hello <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="assets/Anshuj_Rawat_Resume.pdf" download class="btn btn-ghost magnetic"><svg class="icon"><use href="#i-download"/></svg> View resume</a>
+          </div>
+
+          <div class="contact-links">
+            <button type="button" class="contact-link magnetic" data-copy="anshujrawat@gmail.com">
+              <span class="contact-link-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+              <span class="contact-link-text"><small>Email</small><b>anshujrawat@gmail.com</b></span>
+              <svg class="icon copy-icon"><use href="#i-copy"/></svg>
+            </button>
+            <a class="contact-link magnetic" href="https://github.com/AnshujRawat" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link-icon"><svg class="icon"><use href="#i-github"/></svg></span>
+              <span class="contact-link-text"><small>GitHub</small><b>@AnshujRawat</b></span>
+              <svg class="icon"><use href="#i-external"/></svg>
+            </a>
+            <a class="contact-link magnetic" href="https://www.linkedin.com/in/anshujrawat" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link-icon"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+              <span class="contact-link-text"><small>LinkedIn</small><b>anshujrawat</b></span>
+              <svg class="icon"><use href="#i-external"/></svg>
+            </a>
+            <button type="button" class="contact-link magnetic" data-copy="+91 9950262914">
+              <span class="contact-link-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <span class="contact-link-text"><small>Phone</small><b>+91 9950262914</b></span>
+              <svg class="icon copy-icon"><use href="#i-copy"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <form class="message-form reveal" id="messageForm">
+          <div class="form-field"><label for="msgName">Your name</label><input id="msgName" name="name" placeholder="Ada Lovelace" required /></div>
+          <div class="form-field"><label for="msgEmail">Your email</label><input id="msgEmail" name="email" type="email" placeholder="ada@example.com" required /></div>
+          <div class="form-field full"><label for="msgText">Your message</label><textarea id="msgText" name="message" rows="3" placeholder="Tell me about your idea, role or project..." required></textarea></div>
+          <button type="submit" class="btn btn-primary magnetic">Open in email <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><span class="logo-mark">AR</span><div><b>Anshuj Rawat</b><small>AI / ML &amp; Full-Stack Developer</small></div></div>
+      <p>Designed &amp; built with curiosity. © <span id="year">2026</span> Anshuj Rawat.</p>
+      <button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
+    </div>
+  </footer>
+
+  <!-- ===== PROJECT MODAL ===== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="document">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close case study"><svg class="icon"><use href="#i-close"/></svg></button>
+      <span class="sec-tag" id="modalTag">Case study</span>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-columns">
+        <div><h3>What I did</h3><ul id="modalPoints"></ul></div>
+        <div><h3>Tech stack</h3><div class="tags" id="modalTags"></div><h3 class="modal-space">Outcome</h3><p id="modalOutcome"></p></div>
+      </div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
