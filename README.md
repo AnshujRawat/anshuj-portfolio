@@ -1,6 +1,6 @@
 # Anshuj Rawat — Portfolio
 
-A modern, dark-themed, interactive single-page portfolio built from the information in
+A modern, dark fire-themed, interactive single-page portfolio built from the information in
 `Anshuj_Rawat_Resume_Updated_.pdf` and `Anshuj_Resume.pdf`.
 
 ## Run it
@@ -27,7 +27,7 @@ Then visit <http://localhost:8000>.
 - Sticky glass navigation with scroll progress, active-section highlighting and mobile menu
 - Hero with typewriter roles, live New Delhi (IST) clock and animated code/orbit visual
 - Scroll-reveal animations with animated stat counters and skill progress bars
-- Filterable skill grid with four persisted accent themes (cyan, violet, emerald, amber)
+- Filterable skill grid with four persisted fire-themed accents (fire, ember, gold, magma)
 - Filterable and searchable project grid with 3D tilt and detailed case-study modals
 - Interactive experience/education timeline and certification cards
 - Fully interactive terminal: `help`, `about`, `skills`, `projects`, `experience`, `education`,

@@ -21,14 +21,15 @@
   }
 
   /* ---------- Accent switcher (persisted) ---------- */
-  const accents = ["cyan", "violet", "emerald", "amber"];
+  const accents = ["fire", "ember", "gold", "magma"];
   function setAccent(name) {
     if (!accents.includes(name)) return;
     document.documentElement.dataset.accent = name;
     localStorage.setItem("anshuj-accent", name);
     $$(".swatch").forEach((s) => s.classList.toggle("active", s.dataset.accent === name));
   }
-  setAccent(localStorage.getItem("anshuj-accent") || "cyan");
+  const savedAccent = localStorage.getItem("anshuj-accent");
+  setAccent(accents.includes(savedAccent) ? savedAccent : "fire");
   $$(".swatch").forEach((s) => s.addEventListener("click", () => {
     setAccent(s.dataset.accent);
     toast(`Accent changed to ${s.dataset.accent}`);
@@ -345,7 +346,7 @@
         "education   · academic background",
         "contact     · how to reach me",
         "open <id>   · open a case study (satellite / tree / salary)",
-        "theme <accent> · cyan | violet | emerald | amber",
+        "theme <accent> · fire | ember | gold | magma",
         "resume      · download my resume",
         "github      · open my GitHub profile",
         "banner      · ascii art",
@@ -421,7 +422,7 @@
     if (command === "theme") {
       const choice = (args[0] || "").toLowerCase();
       if (accents.includes(choice)) { setAccent(choice); termLine("Accent set to " + choice, "term-ok"); }
-      else termLine("Usage: theme <cyan|violet|emerald|amber>", "term-warn");
+      else termLine("Usage: theme <fire|ember|gold|magma>", "term-warn");
       return;
     }
     if (command === "open") {
